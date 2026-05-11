@@ -10,82 +10,105 @@ logging.basicConfig(
     filemode='a'
 )
 
-def get_vendor_summary(connection):
-    vendor_summary = pd.read_sql_query(
-    """WITH freight_summary AS (
-    SELECT
-    VendorNumber,
-    SUM(Freight) as TotalFreight
-    FROM vendor_invoice
-    GROUP BY VendorNumber), 
+def create_vendor_summary(conn):
+    '''this function will merge the different tables to get the overall vendor summary and adding new columns in the resultant data'''
+    vendor_sales_summary = pd.read_sql_query("""WITH FreightSummary AS (
+        SELECT
+            VendorName,
+            VendorNumber,
+            SUM(Freight) AS FreightCost
+        FROM vendor_invoice
+        GROUP BY VendorNumber
+    ),
 
-purchase_summary AS (
-SELECT
-p.VendorNumber,
-p.VendorName,
-p.Brand,
-p.PurchasePrice,
-SUM(p.Quantity) as TotalPurchaseQuantity,
-SUM(p.Dollars) as TotalPurchaseDollars,
-pp.Price as ActualPrice,
-pp.Volume
-FROM purchases p
-JOIN purchase_prices as pp
-ON p.Brand = pp.Brand
-WHERE p.PurchasePrice > 0
-GROUP BY p.Brand, p.VendorNumber, p.VendorName, p.PurchasePrice, pp.Price, pp.Volume
-),
+    PurchaseSummary AS (
+    SELECT 
+        p.VendorNumber,
+        p.VendorName,
+        p.Brand,
+        p.Description,
+        p.PurchasePrice,
+        pp.Price AS ActualPrice,
+        pp.Volume,
+        SUM(p.Quantity) AS TotalPurchaseQuantity,
+        SUM(p.Quantity * p.PurchasePrice) AS TotalPurchaseDollars
+    FROM purchases p
+    JOIN purchase_prices pp
+        ON p.Brand = pp.Brand
+    WHERE p.PurchasePrice > 0
+    GROUP BY p.VendorNumber, p.VendorName, p.Brand, p.Description, p.PurchasePrice, pp.Price, pp.Volume
+   ),
 
-sales_summary AS (
+   SalesSummary AS(
     SELECT
-    VendorNo,
-    Brand,
-    SUM(SalesDollars) as TotalSalesDollars,
-    SUM(SalesQuantity) as TotalSalesQuantity,
-    SUM(SalesPrice) as TotalSalesPrice,
-    SUM(ExciseTax) as TotalExciseTax
+        VendorNo,
+        Brand,
+        SUM(SalesQuantity) AS TotalSalesQuantity,
+        SUM(SalesDollars) AS TotalSalesDollars,
+        SUM(SalesPrice) AS TotalSalesPrice,
+        SUM(ExciseTax) AS TotalExciseTax
     FROM sales
-    GROUP BY VendorNo, Brand
+    GROUP BY VendorNo, Brand 
 )
-SELECT
-ps.VendorNumber,
-ps.VendorName,
-ps.Brand,
-ps.PurchasePrice,
-ps.TotalPurchaseQuantity,
-ps.TotalPurchaseDollars,
-ps.ActualPrice,
-ps.Volume,
-fs.TotalFreight,
-ss.TotalSalesDollars,
-ss.TotalSalesQuantity,
-ss.TotalSalesPrice,
-ss.TotalExciseTax
-FROM purchase_summary ps
-LEFT JOIN freight_summary fs ON ps.VendorNumber = fs.VendorNumber
-LEFT JOIN sales_summary ss ON ps.VendorNumber = ss.VendorNo AND ps.Brand = ss.Brand
-ORDER BY ps.TotalPurchaseDollars DESC""", connection)
-    return vendor_summary
 
-def clean_data(vendor_summary):
-    vendor_summary['VendorName'] = vendor_summary['VendorName'].str.strip()
-    vendor_summary['Volume'] = vendor_summary['Volume'].astype('float')
-    vendor_summary.fillna(0, inplace=True)
-    vendor_summary['GrossProfit'] = vendor_summary['TotalSalesDollars'] - vendor_summary['TotalPurchaseDollars']
-    vendor_summary['ProfitMargin'] = (vendor_summary['GrossProfit'] / vendor_summary['TotalSalesDollars']) * 100
-    #vòng quay hàng tồn kho, > 1 thì có thể là tồn kho trc đó, còn = 1 thì mua bn bán bấy nhiêu
-    vendor_summary['StockTurnover'] = vendor_summary['TotalSalesQuantity'] / vendor_summary['TotalPurchaseQuantity']
-    vendor_summary['SalesToPurchaseRatio'] = vendor_summary['TotalSalesDollars'] / vendor_summary['TotalPurchaseDollars']
-    return vendor_summary
+    SELECT
+        ps.VendorNumber,
+        ps.VendorName,
+        ps.Brand,
+        ps.Description,
+        ps.PurchasePrice,
+        ps.ActualPrice,
+        ps.Volume,
+        ps.TotalPurchaseQuantity,
+        ps.TotalPurchaseDollars,
+        ss.TotalSalesQuantity,
+        ss.TotalSalesPrice,
+        ss.TotalSalesDollars,
+        ss.TotalExciseTax,
+        fs.FreightCost
+    FROM PurchaseSummary ps
+    LEFT JOIN SalesSummary ss
+        ON ps.VendorNumber = ss.VendorNo
+        AND ps.Brand = ss.Brand
+    LEFT JOIN FreightSummary fs
+        ON ps.VendorNumber = fs.VendorNumber
+    ORDER BY ps.TotalPurchaseDollars DESC"""
+    ,conn)
+    
+    return vendor_sales_summary
 
-if __name__ == "__main__":
-    conn = sqlite3.connect('inventory.db')
-    logging.info("Creating Vendor Summary Table")
-    vendor_summary = get_vendor_summary(conn)
-    logging.info(vendor_summary.head())
-    logging.info("Cleaning Vendor Summary Table")
-    vendor_summary = clean_data(vendor_summary)
-    logging.info(vendor_summary.head())
-    logging.info("Saving Vendor Summary Table to Database")
-    ingest_db(vendor_summary, 'vendor_summary', conn)
-    logging.info("Vendor Summary Table Created Successfully")
+def clean_data(df):
+    '''This function will clean the data'''
+    # changing datatype to float
+    df['Volume'] = df['Volume'].astype('float')
+
+    # filling missing values with 0
+    df.fillna(0,inplace = True)
+
+    # removing spaces from categorical columns
+    df['VendorName'] = df['VendorName'].str.strip()
+    df['Description'] = df['Description'].str.strip()
+
+    # creating new columns for better analysis
+    df['GrossProfit'] = df['TotalSalesDollars'] - df['TotalPurchaseDollars']
+    df['ProfitMargin'] = (df['GrossProfit'] / df['TotalSalesDollars'])*100
+    df['StockTurnover'] = df['TotalSalesQuantity'] / df['TotalPurchaseQuantity']
+    df['SalesToPurchaseRatio'] = df['TotalSalesDollars'] / df['TotalPurchaseDollars']
+
+    return df
+
+if __name__=='__main__':
+    # creating database connection
+    conn = sqlite3.connect("inventory.db")
+
+    logging.info('Creating Vendor Summary Table....')
+    summary_df = create_vendor_summary(conn)
+    logging.info(summary_df.head())
+
+    logging.info('Cleaning Data....')
+    clean_df = clean_data(summary_df)
+    logging.info(clean_df.head())
+
+    logging.info('Ingesting data....')
+    ingest_db(clean_df,'vendor_sales_summary',conn)
+    logging.info('----------Completed----------')

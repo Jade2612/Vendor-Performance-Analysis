@@ -43,3 +43,297 @@ Total time taken: 9.03711531162262 minutes
 [5 rows x 17 columns]
 2026-05-11 01:06:39,824 - INFO - Saving Vendor Summary Table to Database
 2026-05-11 01:06:39,872 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:18:13,267 - INFO - Creating Vendor Summary Table
+2026-05-11 10:19:10,406 - INFO - Creating Vendor Summary Table
+2026-05-11 10:19:16,763 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 13 columns]
+2026-05-11 10:19:16,871 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:19:54,357 - INFO - Creating Vendor Summary Table
+2026-05-11 10:20:01,171 - INFO -    VendorNumber                   VendorName  ...  TotalSalesPrice  TotalExciseTax
+0          1128  BROWN-FORMAN CORP            ...             None            None
+1          4425        MARTIGNETTI COMPANIES  ...             None            None
+2         17035  PERNOD RICARD USA            ...             None            None
+3          3960  DIAGEO NORTH AMERICA INC     ...             None            None
+4          3960  DIAGEO NORTH AMERICA INC     ...             None            None
+
+[5 rows x 13 columns]
+2026-05-11 10:20:01,194 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:20:25,603 - INFO - Creating Vendor Summary Table
+2026-05-11 10:20:33,093 - INFO -    VendorNumber                   VendorName  ...  TotalSalesPrice TotalExciseTax
+0          1128  BROWN-FORMAN CORP            ...             None           None
+1          4425        MARTIGNETTI COMPANIES  ...             None           None
+2         17035  PERNOD RICARD USA            ...             None           None
+3          3960  DIAGEO NORTH AMERICA INC     ...             None           None
+4          3960  DIAGEO NORTH AMERICA INC     ...             None           None
+
+[5 rows x 14 columns]
+2026-05-11 10:20:33,116 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:20:33,138 - INFO -    VendorNumber                VendorName  ...  StockTurnover SalesToPurchaseRatio
+0          1128         BROWN-FORMAN CORP  ...            0.0                  0.0
+1          4425     MARTIGNETTI COMPANIES  ...            0.0                  0.0
+2         17035         PERNOD RICARD USA  ...            0.0                  0.0
+3          3960  DIAGEO NORTH AMERICA INC  ...            0.0                  0.0
+4          3960  DIAGEO NORTH AMERICA INC  ...            0.0                  0.0
+
+[5 rows x 18 columns]
+2026-05-11 10:20:33,158 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:20:33,270 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:20:48,522 - INFO - Creating Vendor Summary Table
+2026-05-11 10:20:55,555 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 14 columns]
+2026-05-11 10:20:55,571 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:20:55,589 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 18 columns]
+2026-05-11 10:20:55,608 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:20:55,667 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:22:55,116 - INFO - Creating Vendor Summary Table
+2026-05-11 10:23:02,605 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 14 columns]
+2026-05-11 10:23:02,626 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:23:02,651 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 18 columns]
+2026-05-11 10:23:02,669 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:23:02,732 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:27:14,521 - INFO - Creating Vendor Summary Table
+2026-05-11 10:27:21,414 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 13 columns]
+2026-05-11 10:27:21,428 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:27:21,447 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 17 columns]
+2026-05-11 10:27:21,460 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:27:21,628 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:27:59,152 - INFO - Creating Vendor Summary Table
+2026-05-11 10:28:05,868 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 13 columns]
+2026-05-11 10:28:05,890 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:28:05,920 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 17 columns]
+2026-05-11 10:28:05,947 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:28:06,031 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:28:39,326 - INFO - Creating Vendor Summary Table
+2026-05-11 10:28:45,611 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 13 columns]
+2026-05-11 10:28:45,626 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:28:45,643 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 17 columns]
+2026-05-11 10:28:45,660 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:28:45,717 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:29:43,671 - INFO - Creating Vendor Summary Table
+2026-05-11 10:31:07,130 - INFO - Creating Vendor Summary Table
+2026-05-11 10:31:08,972 - INFO - Ensured DB indexes for performance
+2026-05-11 10:31:23,356 - INFO - Vendor summary query elapsed time: 14.38 seconds
+2026-05-11 10:31:23,356 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 13 columns]
+2026-05-11 10:31:23,370 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:31:23,388 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 17 columns]
+2026-05-11 10:31:23,400 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:31:23,459 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:35:29,844 - INFO - Creating Vendor Summary Table
+2026-05-11 10:35:44,201 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 13 columns]
+2026-05-11 10:35:44,218 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:35:44,243 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 17 columns]
+2026-05-11 10:35:44,255 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:35:44,309 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:36:18,860 - INFO - Creating Vendor Summary Table
+2026-05-11 10:36:33,459 - INFO -    VendorNumber  ... TotalExciseTax
+0          1128  ...           None
+1          4425  ...           None
+2         17035  ...           None
+3          3960  ...           None
+4          3960  ...           None
+
+[5 rows x 13 columns]
+2026-05-11 10:36:33,481 - INFO - Cleaning Vendor Summary Table
+2026-05-11 10:36:33,503 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 17 columns]
+2026-05-11 10:36:33,519 - INFO - Saving Vendor Summary Table to Database
+2026-05-11 10:36:33,582 - INFO - Vendor Summary Table Created Successfully
+2026-05-11 10:38:49,351 - INFO - Creating Vendor Summary Table....
+2026-05-11 10:39:03,353 - INFO -    VendorNumber  ... FreightCost
+0          1128  ...    68601.68
+1          4425  ...   144929.24
+2         17035  ...   123780.22
+3          3960  ...   257032.07
+4          3960  ...   257032.07
+
+[5 rows x 14 columns]
+2026-05-11 10:39:03,385 - INFO - Cleaning Data....
+2026-05-11 10:39:03,422 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 18 columns]
+2026-05-11 10:39:03,457 - INFO - Ingesting data....
+2026-05-11 10:39:03,555 - INFO - ----------Completed----------
+2026-05-11 10:48:12,503 - INFO - Creating Vendor Summary Table....
+2026-05-11 10:48:21,220 - INFO -    VendorNumber  ... FreightCost
+0          1128  ...    68601.68
+1          4425  ...   144929.24
+2         17035  ...   123780.22
+3          3960  ...   257032.07
+4          3960  ...   257032.07
+
+[5 rows x 14 columns]
+2026-05-11 10:48:21,241 - INFO - Cleaning Data....
+2026-05-11 10:48:21,263 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 18 columns]
+2026-05-11 10:48:21,275 - INFO - Ingesting data....
+2026-05-11 10:48:21,334 - INFO - ----------Completed----------
+2026-05-11 10:48:49,442 - INFO - Creating Vendor Summary Table....
+2026-05-11 10:48:59,290 - INFO -    VendorNumber  ... FreightCost
+0          1128  ...    68601.68
+1          4425  ...   144929.24
+2         17035  ...   123780.22
+3          3960  ...   257032.07
+4          3960  ...   257032.07
+
+[5 rows x 14 columns]
+2026-05-11 10:48:59,311 - INFO - Cleaning Data....
+2026-05-11 10:48:59,335 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...                  0.0
+1          4425  ...                  0.0
+2         17035  ...                  0.0
+3          3960  ...                  0.0
+4          3960  ...                  0.0
+
+[5 rows x 18 columns]
+2026-05-11 10:48:59,352 - INFO - Ingesting data....
+2026-05-11 10:48:59,409 - INFO - ----------Completed----------
+2026-05-11 10:52:13,999 - INFO - Ingesting begin_inventory.csv into the database
+2026-05-11 10:52:17,069 - INFO - Ingesting end_inventory.csv into the database
+2026-05-11 10:52:25,426 - INFO - Ingesting purchases.csv into the database
+2026-05-11 10:52:59,118 - INFO - Ingesting purchase_prices.csv into the database
+2026-05-11 10:53:18,309 - INFO - Ingesting sales.csv into the database
+2026-05-11 10:58:47,222 - INFO - Ingesting vendor_invoice.csv into the database
+2026-05-11 10:58:47,570 - INFO - Ingesting vendor_sales_summary.csv into the database
+2026-05-11 10:58:47,855 - INFO - Data ingestion completed successfully
+2026-05-11 10:58:47,856 - INFO - 
+Total time taken: 6.569994962215423 minutes
+2026-05-11 10:58:58,556 - INFO - Creating Vendor Summary Table....
+2026-05-11 11:00:21,607 - INFO -    VendorNumber  ... FreightCost
+0          1128  ...    68601.68
+1          4425  ...   144929.24
+2         17035  ...   123780.22
+3          3960  ...   257032.07
+4          3960  ...   257032.07
+
+[5 rows x 14 columns]
+2026-05-11 11:00:21,651 - INFO - Cleaning Data....
+2026-05-11 11:00:21,664 - INFO -    VendorNumber  ... SalesToPurchaseRatio
+0          1128  ...             1.338647
+1          4425  ...             1.266830
+2         17035  ...             1.327594
+3          3960  ...             1.372493
+4          3960  ...             1.396897
+
+[5 rows x 18 columns]
+2026-05-11 11:00:21,677 - INFO - Ingesting data....
+2026-05-11 11:00:21,730 - INFO - ----------Completed----------
